@@ -78,15 +78,6 @@ inflación futura exacta. `--sin-redes` corre solo CL, BF y Bayesian CL, sin
 PyTorch. Salidas: `resultados/simulaciones_resumen*.csv` y
 `resultados/simulaciones_detalle*.csv`.
 
-## Cómo se mide el error
-
-Contra el **ultimate realmente observado** por año de ocurrencia, que se conoce
-porque el triángulo es sintético (hoja `ultimates_reales` del workbook generado).
-
-Nunca contra la última diagonal. La diagonal es el pagado a la fecha, así que el
-"error" que devuelve esa comparación es la reserva misma: un modelo que constituye
-IBNR cero saca MAPE 0 y R² 1. `compare_models_results` acepta esa comparación como
-fallback pero la etiqueta como sesgada.
 
 ## Estructura
 
@@ -106,25 +97,4 @@ src/evaluation/
   sensitivity.py            barridos del ancla y de la inflación futura
   export.py                 tablas numeradas para el documento
 src/visualization/          figuras
-```
-
-## Supuestos que hay que declarar en el documento
-
-- **Severidad base por tipo de siniestro.** El Anuario de Casco no tiene ningún
-  dato monetario. Es el único parámetro que no se pudo anclar a la fuente oficial.
-- **Inflación futura.** Reservar en moneda constante obliga a explicitarla: la
-  reserva se paga en años que todavía no ocurrieron. Un Chain Ladder nominal no
-  evita el supuesto, lo esconde — sus factores extrapolan implícitamente la
-  inflación que traiga el triángulo histórico. `sensitivity.py` reporta el barrido.
-  El generador usa la misma tasa para el ground truth; `simulaciones.py
-  --gen-future` mide qué pasa cuando el supuesto no acierta.
-- **Peso del ancla en el híbrido.** Es un juicio, no un resultado.
-
-## Validación sobre cartera empírica (Schedule P)
-
-`python empirico.py --lines all` ajusta los estimadores sobre 187 triángulos reales de la
-base NAIC Schedule P (CAS Loss Reserving Database; subconjunto de Meyers, 2015, y Kuo, 2019)
-y los mide contra el *ultimate* efectivamente pagado. Incluye diagnósticos de homogeneidad
-(`src/evaluation/homogeneity.py`) y tres configuraciones: un triángulo (C1), varias compañías
-del mismo ramo (C2) y varios ramos (C3, `src/ai/pooled_mlp.py`).
-`python resumen_empirico.py` genera `resultados/empirico/resumen_empirico.xlsx`.
+``
